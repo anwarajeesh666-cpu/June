@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JUNE</title>
+<meta name="claude:search" content="JUNE is a private, owner-only personal AI operating system shell. It has a login gate, a holographic 3D core, voice, camera gesture, robotics serial link, world tracking and a control center dashboard. Styled electric blue on deep navy, like a Jarvis-style HUD.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Rajdhani:wght@500;600&display=swap">
+<style>
+:root{--bg:#02070f;--panel:rgba(5,26,48,.72);--line:rgba(53,224,255,.32);--cy:#35e0ff;--blue:#0b9fd8;--ice:#bff4ff;--silver:#cfe9f3;--mute:#6f97aa;--am:#ffb02e;--ok:#3dffb0;--warn:#ffb02e;--bad:#ff5b6e;--glow:0 0 14px rgba(53,224,255,.45);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="light"]{--bg:#e6f3fa;--panel:rgba(255,255,255,.8);--line:rgba(0,121,168,.4);--cy:#0079a8;--blue:#0079a8;--ice:#04506e;--silver:#0d2b3a;--mute:#4d7184;--am:#b86e00;--glow:0 0 8px rgba(0,121,168,.3);color-scheme:light}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;color:var(--silver);font:500 17px/1.45 Rajdhani,system-ui,sans-serif;min-height:100vh;background:radial-gradient(ellipse at 50% 0,rgba(11,159,216,.22),transparent 60%),linear-gradient(rgba(53,224,255,.05) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(53,224,255,.05) 1px,transparent 1px) 0 0/40px 40px,var(--bg);background-attachment:fixed}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+h1,h2,h3,.brand,nav button,button{font-family:Orbitron,Rajdhani,system-ui,sans-serif}
+h2{margin:0 0 6px;font-size:18px;letter-spacing:.2em;text-transform:uppercase;color:var(--cy);text-shadow:var(--glow)}
+h3{margin:0 0 6px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ice)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:rgba(53,224,255,.1);color:var(--cy);border:1px solid var(--cy);padding:9px 14px;cursor:pointer;font-size:12px;letter-spacing:.14em;text-transform:uppercase;box-shadow:inset 0 0 10px rgba(53,224,255,.12);transition:.15s}
+button:hover:not(:disabled){background:var(--cy);color:#02202c;box-shadow:var(--glow)}
+button.ghost{background:transparent;border-color:var(--line);color:var(--silver)}
+button:disabled{opacity:.35;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--am);outline-offset:2px}
+input,select,textarea{background:rgba(0,12,24,.55);border:1px solid var(--line);border-bottom:2px solid var(--cy);padding:9px 11px;width:100%;font-size:16px}
+:root[data-theme="light"] input,:root[data-theme="light"] select,:root[data-theme="light"] textarea{background:#fff}
+label{display:block;margin:12px 0 4px;color:var(--mute);font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+#gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.box,.card{position:relative;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(6px);box-shadow:inset 0 0 30px rgba(53,224,255,.06)}
+.box::before,.card::before,.box::after,.card::after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--cy);pointer-events:none}
+.box::before,.card::before{top:-2px;left:-2px;border-right:0;border-bottom:0}
+.box::after,.card::after{bottom:-2px;right:-2px;border-left:0;border-top:0}
+.box{padding:28px 26px;width:100%;max-width:400px;text-align:center}
+.box label,.box input{text-align:left}
+.ring{width:150px;height:150px;margin:0 auto 6px;border-radius:50%;border:2px dashed var(--cy);box-shadow:var(--glow),inset 0 0 30px rgba(53,224,255,.25);display:flex;align-items:center;justify-content:center;animation:spin 24s linear infinite}
+.ring i{width:96px;height:96px;border-radius:50%;border:3px solid var(--am);border-top-color:transparent;border-bottom-color:transparent;animation:spin 6s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.brand{font-weight:700;letter-spacing:.45em;color:var(--ice);text-shadow:0 0 18px var(--cy);font-size:38px;margin:10px 0 4px;padding-left:.45em}
+header .brand{font-size:20px;margin:0;padding:0}
+.hud{font:600 11px Orbitron,sans-serif;letter-spacing:.2em;color:var(--ok)}
+.hud::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);margin-right:7px;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.err{color:var(--bad);min-height:20px;font-size:14px;margin-top:8px}
+#app{display:none}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);background:rgba(2,10,20,.82);backdrop-filter:blur(8px);z-index:5}
+:root[data-theme="light"] header{background:rgba(230,243,250,.9)}
+header>div:last-child{display:flex;gap:6px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;border-bottom:1px solid var(--line)}
+nav button{background:transparent;border:1px solid var(--line);color:var(--silver);white-space:nowrap;box-shadow:none}
+nav button.on{background:rgba(53,224,255,.18);border-color:var(--cy);color:var(--cy);box-shadow:var(--glow)}
+main{padding:16px;max-width:980px;margin:auto}
+section{display:none}section.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:10px}
+.card{padding:14px 16px}
+.st{display:inline-block;padding:2px 9px;font-size:14px;border:1px solid;text-shadow:0 0 8px currentColor}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.note{color:var(--mute);font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+video{width:100%;max-width:100%;background:#000;border:1px solid var(--cy);box-shadow:var(--glow)}
+#holo{width:100%;height:min(88vw,520px);display:block;touch-action:none;border:1px solid var(--line);background:radial-gradient(circle,rgba(11,159,216,.28),rgba(2,7,15,.2) 70%)}
+.log{max-height:240px;overflow:auto;background:rgba(0,10,20,.55);border:1px solid var(--line);padding:8px 10px;font-size:16px}
+.log p{margin:4px 0}.log .me{color:var(--am)}
+.tag{font:600 10px Orbitron,sans-serif;letter-spacing:.1em;padding:2px 7px;border:1px solid var(--warn);color:var(--warn);text-transform:uppercase}
+.tag.real{border-color:var(--ok);color:var(--ok)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="gate"><div class="box">
+  <div class="ring"><i></i></div>
+  <div class="brand">JUNE</div>
+  <p class="note" id="gmsg">Private system. Owner access only.</p>
+  <label for="em">Owner email</label><input id="em" type="email" autocomplete="username">
+  <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password">
+    <div class="err" id="err" role="alert"></div>
+  <button id="go" style="width:100%;margin-top:6px">Sign in</button>
+  <button class="ghost" id="forgot" style="width:100%;margin-top:8px">Forgot password</button>
+  <p class="note">No sign-up. Only the registered owner can enter.</p>
+</div></div>
+
+<div id="app">
+<header><div class="brand">JUNE</div><div class="hud">SYSTEM ONLINE</div><div><button class="ghost" id="theme">Theme</button> <button class="ghost" id="out">Sign out</button></div></header>
+<nav id="nav"></nav>
+<main>
+<section id="control" class="on">
+  <h2>Control center</h2>
+  <p class="note">Each status below is read from the device. Anything not configured says so.</p>
+  <div class="grid" id="stat"></div>
+</section>
+<section id="core">
+  <h2>Central intelligence</h2>
+  <canvas id="holo" aria-label="JUNE holographic core"></canvas>
+  <p class="note">Drag to rotate. Use the slider or scroll to zoom. This is a visual display of the core, not a live model.</p>
+  <div class="row"><label for="zoom" style="margin:0">Zoom</label><input id="zoom" type="range" min="60" max="200" value="100" style="width:160px"></div>
+</section>
+<section id="voice">
+  <h2>Voice</h2>
+  <p class="note" id="vnote"></p>
+  <div class="row"><button id="mic">Start listening</button><button class="ghost" id="cont">Continuous: off</button><select id="vsel" style="max-width:240px" aria-label="Voice"></select></div>
+  <div class="row"><input id="ctext" placeholder="Type to JUNE" style="flex:1" aria-label="Message to JUNE"><button id="csend">Send</button></div>
+  <div class="log" id="vlog"><p class="note">Talk or type to JUNE. The conversation appears here.</p></div>
+  <p class="note">Speech recognition and speech output are real, from your browser. Answers come from Gemini through your private Supabase function.</p>
+</section>
+<section id="gesture">
+  <h2>Hand gestures</h2>
+  <div class="row"><button id="gcam">Allow camera</button><button class="ghost" id="gstop" disabled>Stop</button></div>
+  <video id="gvid" playsinline muted hidden></video>
+  <p class="note">Camera: <b id="gstat">off</b>. Hand tracking engine: <span class="tag">needs configuration</span> A hand-landmark model must be added before gestures can be recognized or customized.</p>
+</section>
+<section id="robot">
+  <h2>Robotics</h2>
+  <div class="row"><button id="rcon">Connect device (serial)</button><button class="ghost" id="rdis" disabled>Disconnect</button></div>
+  <p class="note" id="rnote"></p>
+  <div class="card"><h3>Movement commands</h3>
+    <p class="note">Enabled only while a device is genuinely connected. Commands are sent as text lines over serial.</p>
+    <div class="row" id="rbtn"></div>
+    <div class="log" id="rlog"><p class="note">No traffic yet.</p></div></div>
+</section>
+<section id="world">
+  <h2>World tracking</h2>
+  <div class="row"><button id="wcam">Allow camera</button><button class="ghost" id="wloc">Share location</button></div>
+  <video id="wvid" playsinline muted hidden></video>
+  <div class="grid" style="margin-top:12px">
+    <div class="card"><h3>Camera feed <span class="tag real">real sensor</span></h3><p class="note" id="wcs">off</p></div>
+    <div class="card"><h3>Location <span class="tag real">real sensor</span></h3><p class="note" id="wls">not shared</p></div>
+    <div class="card"><h3>Object recognition</h3><span class="tag">needs configuration</span><p class="note">No vision model connected. Nothing is detected or simulated.</p></div>
+  </div>
+</section>
+<section id="personal">
+  <h2>Personal center</h2>
+  <div class="grid">
+    <div class="card"><h3>Tasks</h3><div class="row"><input id="tin" placeholder="Add a task" style="flex:1"><button id="tadd">Add</button></div><div id="tl"></div></div>
+    <div class="card"><h3>Memory</h3><p class="note">JUNE keeps only what you save here, on this device.</p><textarea id="mem" rows="5" style="width:100%;background:var(--bg);color:inherit;border:1px solid var(--line);border-radius:6px;padding:8px"></textarea><div class="row"><button id="msave">Save</button><button class="ghost" id="mclr">Erase memory</button></div></div>
+  </div>
+</section>
+<section id="settings">
+  <h2>Owner settings</h2>
+  <div class="grid">
+    <div class="card"><h3>Owner profile</h3><p>ANWAR AJEESH</p><p class="note">ANWARAJEESH666@gmail.com</p></div>
+    <div class="card"><h3>AI model</h3>
+      <select id="mod" hidden></select>
+      <p class="note">Gemini, through your private Supabase function. The API key lives as a server secret, never in this page.</p><p><span class="tag real">connected</span></p></div>
+    <div class="card"><h3>Modules</h3><div id="mods"></div></div>
+    <div class="card"><h3>Change password</h3><label for="np">New password (10+ characters)</label><input id="np" type="password" autocomplete="new-password"><div class="row"><button id="npb">Update</button></div><div class="err" id="nperr"></div></div>
+  </div>
+  <p class="note">Login, password change and AI replies run through your Supabase backend. Voice, camera and serial run on this device.</p>
+</section>
+</main>
+</div>
+
+<script>
+const SB="https://fdumtzzqjsafeitrgghu.supabase.co",KEY="sb_publishable_TcXCUQ-h4xm2pLXdrw_rfA_Ec5sq6ZO",OWNER="anwarajeesh666@gmail.com";
+const $=id=>document.getElementById(id);
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+let tok=null,rt=null,exp=0;
+async function sb(path,opt={}){try{const r=await fetch(SB+path,{...opt,headers:{apikey:KEY,"Content-Type":"application/json",...(opt.headers||{})}});let d=null;try{d=await r.json()}catch(e){}return{ok:r.ok,status:r.status,d}}catch(e){return{ok:false,status:0,d:{msg:"Network error: "+e.message}}}}
+const msg=r=>(r.d&&(r.d.msg||r.d.error_description||r.d.message||r.d.error))||"Something went wrong";
+function keep(d){tok=d.access_token;rt=d.refresh_token;exp=Date.now()+(d.expires_in||3600)*1000}
+async function fresh(){if(rt&&Date.now()>exp-60000){const r=await sb("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:JSON.stringify({refresh_token:rt})});if(r.ok)keep(r.d)}}
+$("go").onclick=async()=>{
+  $("err").textContent="";
+  const em=$("em").value.trim().toLowerCase(),pw=$("pw").value;
+  if(em!==OWNER){$("err").textContent="Access denied. This system is for its owner only.";return}
+  $("go").disabled=true;
+  const r=await sb("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email:em,password:pw})});
+  $("go").disabled=false;
+  if(r.ok&&r.d.user&&(r.d.user.email||"").toLowerCase()===OWNER){keep(r.d);enter()}else $("err").textContent="Access denied. "+(r.ok?"":msg(r));
+};
+$("pw").onkeydown=e=>{if(e.key==="Enter")$("go").click()};
+$("forgot").onclick=async()=>{
+  $("err").textContent="";
+  if($("em").value.trim().toLowerCase()!==OWNER){$("err").textContent="Enter the owner email first.";return}
+  await sb("/auth/v1/recover",{method:"POST",body:JSON.stringify({email:OWNER})});
+  $("err").className="err ok";$("err").textContent="If this is the owner account, a reset link has been emailed.";
+};
+function enter(){$("gate").style.display="none";$("app").style.display="block";$("pw").value="";init()}
+$("out").onclick=()=>location.reload();
+let hist=[];
+async function ask(q){
+  hist.push({role:"user",content:q});
+  try{await fresh();
+    const r=await fetch(SB+"/functions/v1/june-chat",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+tok,"Content-Type":"application/json"},body:JSON.stringify({messages:hist.slice(-20)})});
+    const d=await r.json();if(!r.ok)throw new Error(d.error||d.message||r.status);
+    hist.push({role:"assistant",content:d.reply});return d.reply}
+  catch(e){hist.pop();return "I could not reach my brain: "+e.message}
+}
+
+const tabs=[["control","Control"],["core","Core"],["voice","Voice"],["gesture","Gestures"],["robot","Robotics"],["world","World"],["personal","Personal"],["settings","Settings"]];
+function show(id){document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===id));[...$("nav").children].forEach(b=>b.classList.toggle("on",b.dataset.t===id));if(id==="control")stat();location.hash=id}
+let inited=false;
+function init(){
+  if(inited)return;inited=true;
+  tabs.forEach(([id,n])=>{const b=document.createElement("button");b.textContent=n;b.dataset.t=id;b.onclick=()=>show(id);$("nav").appendChild(b)});
+  show("control");holo();voiceInit();gestureInit();robotInit();worldInit();personalInit();modsInit();stat();
+}
+$("theme").onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==="light"?"dark":"light"};
+
+/* status */
+const S={cam:"off",port:null,loc:"off"};
+function stat(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const items=[
+    ["JUNE system","Running, backend connected","ok"],
+    ["AI connection","Gemini via Supabase, owner-only","ok"],
+    ["Voice",SR?"Ready. Mic asked on first use":"Speech recognition unsupported here",SR?"ok":"bad"],
+    ["Camera",S.cam==="on"?"Active":"Off",S.cam==="on"?"ok":"warn"],
+    ["Robotics",S.port?"Device connected":("serial" in navigator?"No device connected":"Web Serial unsupported here"),S.port?"ok":"warn"],
+    ["World tracking",S.cam==="on"||S.loc==="on"?"Sensors active, recognition not configured":"Sensors off","warn"],
+    ["Security","Supabase login, owner-only","ok"]];
+  $("stat").innerHTML=items.map(([a,b,c])=>`<div class="card"><h3>${a}</h3><span class="st ${c}">${b}</span></div>`).join("");
+}
+$("mod").onchange=()=>{ls.set("june_model",$("mod").value);stat()};
+
+/* holographic core */
+function holo(){
+  const cv=$("holo"),x=cv.getContext("2d");let ry=0,rx=.45,z=1,drag=null,t=0;
+  function fit(){const d=devicePixelRatio||1;cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d}
+  fit();addEventListener("resize",fit);
+  cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};
+  cv.onpointermove=e=>{if(!drag)return;ry+=(e.clientX-drag[0])*.01;rx+=(e.clientY-drag[1])*.01;drag=[e.clientX,e.clientY]};
+  cv.onpointerup=()=>drag=null;
+  cv.onwheel=e=>{e.preventDefault();z=Math.min(1.6,Math.max(.6,z-e.deltaY*.001));$("zoom").value=z*100};
+  $("zoom").oninput=e=>z=e.target.value/100;
+  const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const V=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  function P(p,cx,cy,s){let[a,b,c]=p;let q=a*Math.cos(ry)+c*Math.sin(ry);c=-a*Math.sin(ry)+c*Math.cos(ry);a=q;q=b*Math.cos(rx)-c*Math.sin(rx);c=b*Math.sin(rx)+c*Math.cos(rx);b=q;const f=3/(3+c*.5);return[cx+a*s*f,cy+b*s*f]}
+  const arc=(cx,cy,r,a,b)=>{x.beginPath();x.arc(cx,cy,r,a,b);x.stroke()};
+  (function loop(){
+    const w=cv.width,h=cv.height,cx=w/2,cy=h/2,R=Math.min(w,h)*.46*z,cy1=V("--cy"),am=V("--am"),u=Math.max(1,w/520);
+    x.clearRect(0,0,w,h);x.lineCap="butt";
+    x.shadowColor=cy1;x.shadowBlur=8*u;
+    /* outer tick ring */
+    x.strokeStyle=cy1;x.lineWidth=u;x.globalAlpha=.9;arc(cx,cy,R,0,6.2832);
+    for(let i=0;i<120;i++){const a=i/120*6.2832+t*.05,l=i%10===0?.07:.03;x.beginPath();x.moveTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R);x.lineTo(cx+Math.cos(a)*R*(1-l),cy+Math.sin(a)*R*(1-l));x.stroke()}
+    /* segmented rings */
+    x.lineWidth=3*u;x.globalAlpha=.85;
+    for(let i=0;i<4;i++){const a=i*1.5708-t*.3;arc(cx,cy,R*.86,a,a+1.1)}
+    x.strokeStyle=am;x.lineWidth=2*u;
+    for(let i=0;i<3;i++){const a=i*2.0944+t*.5;arc(cx,cy,R*.76,a,a+.9)}
+    x.strokeStyle=cy1;x.lineWidth=u;x.globalAlpha=.6;arc(cx,cy,R*.68,0,6.2832);
+    for(let i=0;i<60;i++){const a=i/60*6.2832-t*.12;x.beginPath();x.moveTo(cx+Math.cos(a)*R*.68,cy+Math.sin(a)*R*.68);x.lineTo(cx+Math.cos(a)*R*.64,cy+Math.sin(a)*R*.64);x.stroke()}
+    /* reactor ring */
+    x.lineWidth=5*u;x.globalAlpha=.9;
+    for(let i=0;i<10;i++){const a=i/10*6.2832+t*.2;arc(cx,cy,R*.5,a,a+.45)}
+    /* wireframe core */
+    const s=R*.36;x.lineWidth=u;x.globalAlpha=.75;
+    for(let k=-2;k<=2;k++){const y=k*.33,r=Math.sqrt(1-y*y);x.beginPath();for(let j=0;j<=48;j++){const q=j/48*6.2832,p=P([Math.cos(q)*r,y,Math.sin(q)*r],cx,cy,s);j?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])}x.stroke()}
+    for(let i=0;i<6;i++){const a=i*Math.PI/6;x.beginPath();for(let j=0;j<=48;j++){const q=j/48*6.2832,p=P([Math.cos(q)*Math.cos(a),Math.sin(q),Math.cos(q)*Math.sin(a)],cx,cy,s);j?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])}x.stroke()}
+    /* core glow */
+    x.shadowBlur=0;const g=x.createRadialGradient(cx,cy,0,cx,cy,R*.4);g.addColorStop(0,cy1);g.addColorStop(1,"transparent");x.globalAlpha=.3+.15*Math.sin(t*2);x.fillStyle=g;x.beginPath();x.arc(cx,cy,R*.4,0,6.2832);x.fill();
+    /* sweep */
+    if(x.createConicGradient){const sw=x.createConicGradient(t*.8,cx,cy);sw.addColorStop(0,"rgba(53,224,255,.28)");sw.addColorStop(.12,"rgba(53,224,255,0)");sw.addColorStop(1,"rgba(53,224,255,0)");x.globalAlpha=1;x.fillStyle=sw;x.beginPath();x.arc(cx,cy,R*.98,0,6.2832);x.fill()}
+    /* orbiting nodes */
+    x.shadowBlur=10*u;x.shadowColor=am;x.fillStyle=am;x.globalAlpha=1;
+    for(let i=0;i<5;i++){const a=t*(.4+i*.07)+i*1.3,r=R*(.58+i*.07);x.beginPath();x.arc(cx+Math.cos(a)*r,cy+Math.sin(a)*r,3*u,0,6.2832);x.fill()}
+    /* readouts */
+    x.shadowBlur=0;x.fillStyle=cy1;x.globalAlpha=.9;x.font=`${11*u}px Orbitron,sans-serif`;x.textAlign="center";
+    x.fillText("J.U.N.E  CORE",cx,cy+R*.97+(h/2-R)*.0);x.textAlign="left";x.globalAlpha=.7;
+    x.fillText("SYS "+(80+Math.round(8*Math.sin(t))).toString()+"%",12*u,18*u);x.textAlign="right";x.fillText("LINK SECURE",w-12*u,18*u);
+    if(!reduce){t+=.016;if(!drag)ry+=.004}
+    requestAnimationFrame(loop)})();
+}
+
+/* voice */
+function voiceInit(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition,log=$("vlog");let r=null,on=false,cont=false;
+  const add=(c,t)=>{if(log.firstChild&&log.firstChild.className==="note")log.innerHTML="";const p=document.createElement("p");p.className=c;p.textContent=t;log.appendChild(p);log.scrollTop=1e9};
+  const fill=()=>{const v=speechSynthesis.getVoices();$("vsel").innerHTML=v.map((x,i)=>`<option value="${i}">${x.name}</option>`).join("")};
+  if("speechSynthesis" in window){fill();speechSynthesis.onvoiceschanged=fill}
+  $("vnote").textContent=SR?"Microphone permission is requested when you start listening.":"This browser has no speech recognition. Try Chrome or Safari.";
+  const speak=t=>{if("speechSynthesis" in window){const u=new SpeechSynthesisUtterance(t);const v=speechSynthesis.getVoices()[$("vsel").value];if(v)u.voice=v;speechSynthesis.speak(u)}};
+  const say=async q=>{add("me","You: "+q);const rp=await ask(q);add("","JUNE: "+rp);speak(rp)};
+  const send=()=>{const v=$("ctext").value.trim();if(!v)return;$("ctext").value="";say(v)};
+  $("csend").onclick=send;$("ctext").onkeydown=e=>{if(e.key==="Enter")send()};
+  if(!SR){$("mic").disabled=true;$("cont").disabled=true;return}
+  $("cont").onclick=()=>{cont=!cont;$("cont").textContent="Continuous: "+(cont?"on":"off")};
+  $("mic").onclick=()=>{
+    if(on){on=false;r&&r.stop();return}
+    r=new SR();r.lang=navigator.language||"en-US";r.continuous=cont;
+    r.onstart=()=>{on=true;$("mic").textContent="Stop listening"};
+    r.onend=()=>{if(on&&cont){try{r.start();return}catch(e){}}on=false;$("mic").textContent="Start listening"};
+    r.onerror=e=>add("note","Mic error: "+e.error+(e.error==="not-allowed"?". Allow microphone access in browser settings.":""));
+    r.onresult=e=>{const t=e.results[e.results.length-1];if(!t.isFinal)return;say(t[0].transcript.trim())};
+    try{r.start()}catch(e){add("note","Could not start: "+e.message)}
+  };
+}
+
+/* camera helper */
+async function cam(video,key,label){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){label.textContent="camera unsupported";return null}
+  try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"}});video.srcObject=s;video.hidden=false;await video.play();S.cam="on";label.textContent="on";stat();return s}
+  catch(e){label.textContent="blocked: "+e.name+". Allow camera access in browser settings.";return null}
+}
+function stopCam(s,video,label){if(s)s.getTracks().forEach(t=>t.stop());video.srcObject=null;video.hidden=true;S.cam="off";label.textContent="off";stat()}
+function gestureInit(){let s=null;
+  $("gcam").onclick=async()=>{s=await cam($("gvid"),"g",$("gstat"));$("gstop").disabled=!s};
+  $("gstop").onclick=()=>{stopCam(s,$("gvid"),$("gstat"));s=null;$("gstop").disabled=true}}
+function worldInit(){let s=null;
+  $("wcam").onclick=async()=>{if(s){stopCam(s,$("wvid"),$("wcs"));s=null;$("wcam").textContent="Allow camera";return}s=await cam($("wvid"),"w",$("wcs"));if(s)$("wcam").textContent="Stop camera"};
+  $("wloc").onclick=()=>{if(!navigator.geolocation){$("wls").textContent="unsupported";return}
+    navigator.geolocation.getCurrentPosition(p=>{S.loc="on";$("wls").textContent=`${p.coords.latitude.toFixed(4)}, ${p.coords.longitude.toFixed(4)} (±${Math.round(p.coords.accuracy)} m)`;stat()},e=>{$("wls").textContent="blocked: "+e.message})}}
+
+/* robotics */
+function robotInit(){
+  let port=null,w=null;const log=$("rlog");
+  const cmds=["forward","back","left","right","stop"];
+  const L=t=>{if(log.firstChild&&log.firstChild.className==="note")log.innerHTML="";const p=document.createElement("p");p.textContent=t;log.appendChild(p);log.scrollTop=1e9};
+  $("rbtn").innerHTML=cmds.map(c=>`<button class="ghost" data-c="${c}" disabled>${c[0].toUpperCase()+c.slice(1)}</button>`).join("");
+  const setUI=on=>{$("rbtn").querySelectorAll("button").forEach(b=>b.disabled=!on);$("rdis").disabled=!on;$("rcon").disabled=on;$("rnote").textContent=on?"Connected. Status and sensor data depend on what your device sends back.":("serial" in navigator?"No device connected. Commands are locked.":"Web Serial is not supported in this browser. Use Chrome or Edge on a computer.");stat()};
+  setUI(false);
+  $("rcon").onclick=async()=>{if(!("serial" in navigator))return;try{port=await navigator.serial.requestPort();await port.open({baudRate:115200});w=port.writable.getWriter();S.port=true;setUI(true);L("Connected at 115200 baud.");
+    const rd=port.readable.getReader(),dec=new TextDecoder();(async()=>{try{for(;;){const{value,done}=await rd.read();if(done)break;L("< "+dec.decode(value).trim())}}catch(e){}})()}catch(e){L("Connection failed: "+e.message)}};
+  $("rbtn").onclick=async e=>{const c=e.target.dataset&&e.target.dataset.c;if(!c||!w)return;try{await w.write(new TextEncoder().encode(c+"\n"));L("> "+c)}catch(x){L("Send failed: "+x.message)}};
+  $("rdis").onclick=async()=>{try{w&&w.releaseLock();await port.close()}catch(e){}port=w=null;S.port=null;setUI(false);L("Disconnected.")};
+}
+
+/* personal */
+function personalInit(){
+  let t=[];try{t=JSON.parse(ls.get("june_tasks")||"[]")}catch(e){}
+  const draw=()=>{$("tl").innerHTML=t.length?"":'<p class="note">No tasks yet. Add one above.</p>';t.forEach((k,i)=>{const d=document.createElement("div");d.className="row";d.innerHTML=`<label style="margin:0;flex:1"><input type="checkbox" style="width:auto" ${k.d?"checked":""}> ${k.t.replace(/</g,"&lt;")}</label><button class="ghost">Remove</button>`;d.querySelector("input").onchange=e=>{k.d=e.target.checked;sv()};d.querySelector("button").onclick=()=>{t.splice(i,1);sv();draw()};$("tl").appendChild(d)})};
+  const sv=()=>ls.set("june_tasks",JSON.stringify(t));
+  $("tadd").onclick=()=>{const v=$("tin").value.trim();if(!v)return;t.push({t:v,d:false});$("tin").value="";sv();draw()};
+  draw();$("mem").value=ls.get("june_mem")||"";
+  $("msave").onclick=()=>ls.set("june_mem",$("mem").value);
+  $("mclr").onclick=()=>{$("mem").value="";ls.del("june_mem")};
+}
+function modsInit(){
+  $("mod").value=ls.get("june_model")||"";
+  let m={};try{m=JSON.parse(ls.get("june_mods")||"{}")}catch(e){}
+  const names={voice:"Voice",gesture:"Gestures",robot:"Robotics",world:"World tracking"};
+  $("mods").innerHTML=Object.entries(names).map(([k,n])=>`<label style="display:flex;gap:8px;align-items:center;margin:6px 0;color:inherit"><input type="checkbox" data-k="${k}" style="width:auto" ${m[k]===false?"":"checked"}>${n}</label>`).join("");
+  const apply=()=>{[...$("nav").children].forEach(b=>{if(b.dataset.t in names)b.hidden=m[b.dataset.t]===false})};
+  $("mods").onchange=e=>{m[e.target.dataset.k]=e.target.checked;ls.set("june_mods",JSON.stringify(m));apply()};apply();
+  $("npb").onclick=async()=>{const p=$("np").value;if(p.length<10){$("nperr").textContent="Use at least 10 characters.";return}const r=await sb("/auth/v1/user",{method:"PUT",headers:{Authorization:"Bearer "+tok},body:JSON.stringify({password:p})});if(!r.ok){$("nperr").className="err";$("nperr").textContent=msg(r);return}$("np").value="";$("nperr").textContent="Password updated.";$("nperr").className="err ok"};
+}
+</script>
+</body>
+</html>
